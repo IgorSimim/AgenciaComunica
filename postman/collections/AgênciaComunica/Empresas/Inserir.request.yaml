@@ -5,7 +5,7 @@ method: POST
 headers:
   Cookie: 'next-auth.session-token={{sessionToken}}'
   Content-Type: application/json
-order: 3000
+order: 2000
 scripts:
   - type: beforeRequest
     language: text/javascript
@@ -28,6 +28,17 @@ scripts:
       pm.collectionVariables.set("empresa_logotipoPublicId", `empresas/logo-${rand}`);
 
       console.log(`Empresa gerada: ${pm.collectionVariables.get("empresa_nome")} | ${cnpj}`);
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Empresa criada com HTTP 201", () => {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Resposta inclui a empresa criada", () => {
+          const empresa = pm.response.json().empresa;
+          pm.expect(empresa).to.have.property("cod");
+          pm.collectionVariables.set("empresaCod", empresa.cod);
+      });
 body:
   type: json
   content: |-

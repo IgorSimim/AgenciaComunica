@@ -1,0 +1,27 @@
+$kind: http-request
+name: Login JWT funcionário
+url: '{{baseURL}}/api/loginfuncionario'
+method: POST
+headers:
+  Content-Type: application/json
+order: 3000
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{emailFuncionario}}",
+      "senha": "{{senhaFuncionario}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Login JWT de funcionário retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resposta contém dados públicos e token", () => {
+          const json = pm.response.json();
+          pm.expect(json.funcionario).to.have.property("id");
+          pm.expect(json).to.have.property("token");
+          pm.expect(json.funcionario).not.to.have.property("senha");
+      });

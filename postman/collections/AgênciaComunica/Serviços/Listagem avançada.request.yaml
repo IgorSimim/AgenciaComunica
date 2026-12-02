@@ -1,0 +1,15 @@
+$kind: http-request
+name: Listagem avançada
+url: '{{baseURL}}/api/servico?nome={{servico_nome}}&precoMin=0&precoMax=1000'
+method: GET
+queryParams:
+  - key: nome
+    value: '{{servico_nome}}'
+    description: Filtra por nome (contém, sem diferenciar maiúsculas, minúsculas ou acentos)
+  - key: precoMin
+    value: '0'
+    description: Preço mínimo (número >= 0)
+  - key: precoMax
+    value: '1000'
+    description: Preço máximo (número >= 0 e >= precoMin)
+order: 5000

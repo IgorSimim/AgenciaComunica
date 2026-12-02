@@ -4,3 +4,10 @@ method: DELETE
 headers:
   Cookie: next-auth.session-token={{sessionToken}}
 order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Funcionário removido com HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });

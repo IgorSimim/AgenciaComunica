@@ -1,0 +1,21 @@
+$kind: http-request
+name: Buscar por código
+url: '{{baseURL}}/api/servico/{{servicoCod}}'
+method: GET
+headers:
+  Cookie: 'next-auth.session-token={{sessionToken}}'
+order: 2500
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Detalhe do serviço retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Detalhe contém o serviço e seu funcionário relacionado", () => {
+          const servico = pm.response.json();
+          pm.expect(servico.cod).to.eql(Number(pm.collectionVariables.get("servicoCod")));
+          pm.expect(servico.funcionario).to.have.property("id");
+          pm.expect(servico.funcionario).not.to.have.property("email");
+          pm.expect(servico.contratos).to.be.an("array");
+      });

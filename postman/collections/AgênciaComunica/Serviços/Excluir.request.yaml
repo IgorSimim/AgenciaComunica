@@ -1,6 +1,13 @@
 $kind: http-request
-url: "{{baseURL}}/api/servico/{{servicoId}}"
+url: "{{baseURL}}/api/servico/{{servicoCod}}"
 method: DELETE
 headers:
   Cookie: next-auth.session-token={{sessionToken}}
 order: 4000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Serviço excluído ou bloqueado por contrato", () => {
+          pm.expect([200, 409]).to.include(pm.response.code);
+      });

@@ -11,6 +11,12 @@ scripts:
     code: |-
       // Salva o id do primeiro funcionário retornado para uso nas rotas de detalhe/atualizar/excluir
       const json = pm.response.json();
+      pm.test("Lista de funcionários retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resposta contém uma lista de funcionários", () => {
+          pm.expect(json).to.be.an("array");
+      });
       if (Array.isArray(json) && json.length > 0) {
           pm.collectionVariables.set("funcionarioId", json[0].id);
           console.log("funcionarioId salvo:", json[0].id);

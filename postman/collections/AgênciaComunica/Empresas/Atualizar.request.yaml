@@ -5,7 +5,17 @@ method: PUT
 headers:
   Cookie: 'next-auth.session-token={{sessionToken}}'
   Content-Type: application/json
-order: 2000
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Empresa atualizada com HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resposta confirma a atualização", () => {
+          pm.expect(pm.response.json().message).to.include("atualizada");
+      });
 body:
   type: json
   content: |-

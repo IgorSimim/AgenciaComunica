@@ -1,0 +1,20 @@
+$kind: http-request
+name: Buscar por código
+url: '{{baseURL}}/api/empresa/{{empresaCod}}'
+method: GET
+headers:
+  Cookie: 'next-auth.session-token={{sessionToken}}'
+order: 2500
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Detalhe da empresa retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Detalhe contém os relacionamentos configurados", () => {
+          const empresa = pm.response.json();
+          pm.expect(empresa.funcionario).to.have.property("id");
+          pm.expect(empresa.feedbacks).to.be.an("array");
+          pm.expect(empresa.contratos).to.be.an("array");
+      });

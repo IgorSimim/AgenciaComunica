@@ -5,3 +5,16 @@ method: GET
 headers:
   Cookie: 'next-auth.session-token={{sessionToken}}'
 order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Dashboard retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Dashboard contém os totais esperados", () => {
+          const json = pm.response.json();
+          ["empresas", "funcionarios", "servicos"].forEach((key) => {
+              pm.expect(json[key]).to.be.a("number");
+          });
+      });

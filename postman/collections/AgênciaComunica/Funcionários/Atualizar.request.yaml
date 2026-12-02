@@ -5,6 +5,16 @@ headers:
   Cookie: next-auth.session-token={{sessionToken}}
   Content-Type: application/json
 order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Funcionário atualizado com HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resposta confirma a atualização", () => {
+          pm.expect(pm.response.json().message).to.include("atualizado");
+      });
 body:
   type: json
   content: |-

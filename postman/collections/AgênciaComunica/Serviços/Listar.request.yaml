@@ -1,18 +1,24 @@
 $kind: http-request
-name: Listar
-url: '{{baseURL}}/api/servico'
+description: ""
+url: "{{baseURL}}/api/servico"
 method: GET
 headers:
-  Cookie: 'next-auth.session-token={{sessionToken}}'
+  Cookie: next-auth.session-token={{sessionToken}}
 order: 1000
 scripts:
   - type: afterResponse
-    language: text/javascript
     code: |-
+      pm.test("Lista de serviços retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
       // Salva o cod do primeiro serviço retornado para uso nas rotas de detalhe/atualizar/excluir
       const json = pm.response.json();
       const lista = json.servicos || json;
+      pm.test("Resposta contém uma lista de serviços", () => {
+          pm.expect(lista).to.be.an("array");
+      });
       if (Array.isArray(lista) && lista.length > 0) {
           pm.collectionVariables.set("servicoCod", lista[0].cod);
           console.log("servicoCod salvo:", lista[0].cod);
       }
+    language: text/javascript

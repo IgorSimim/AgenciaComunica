@@ -25,11 +25,11 @@ export async function GET() {
             select: {
                 id: true,
                 nome: true,
+                email: true,
                 sobre: true,
-                fotoUrl: true,
                 cargo: true,
+                fotoUrl: true,
                 ...(isGestor && {
-                    email: true,
                     telefone: true,
                     dtnasc: true,
                     fotoPublicId: true,

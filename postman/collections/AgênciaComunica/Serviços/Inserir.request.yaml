@@ -5,27 +5,38 @@ method: POST
 headers:
   Cookie: 'next-auth.session-token={{sessionToken}}'
   Content-Type: application/json
-order: 4000
+order: 2000
 scripts:
   - type: beforeRequest
     language: text/javascript
     code: |-
       // Gera dados aleatórios para o serviço
       const rand = Math.floor(Math.random() * 90000) + 10000;
-      const tipos = ["Gestão de Redes Sociais", "Produção de Vídeos", "Design Gráfico", "Tráfego Pago", "Redação de Conteúdo", "Identidade Visual", "Email Marketing"];
-      const tipoBase = tipos[Math.floor(Math.random() * tipos.length)];
+      const tipoBase = "Gestão de Redes Sociais";
       const nome = `${tipoBase} ${rand}`;
 
       // Preço aleatório entre 500 e 5000
       const preco = parseFloat((Math.random() * 4500 + 500).toFixed(2));
 
       pm.collectionVariables.set("servico_nome", nome);
+      pm.collectionVariables.set("servicoFiltroNome", "GESTAO");
       pm.collectionVariables.set("servico_descricao", `Serviço especializado em ${tipoBase.toLowerCase()} para empresas de todos os portes.`);
       pm.collectionVariables.set("servico_preco", preco);
       pm.collectionVariables.set("servico_simboloUrl", `https://res.cloudinary.com/demo/image/upload/v1/servicos/simbolo-${rand}.png`);
       pm.collectionVariables.set("servico_simboloPublicId", `servicos/simbolo-${rand}`);
 
       console.log(`Serviço gerado: ${nome} | R$ ${preco}`);
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Serviço criado com HTTP 201", () => {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Resposta inclui o serviço criado", () => {
+          const servico = pm.response.json().servico;
+          pm.expect(servico).to.have.property("cod");
+          pm.collectionVariables.set("servicoCod", servico.cod);
+      });
 body:
   type: json
   content: |-

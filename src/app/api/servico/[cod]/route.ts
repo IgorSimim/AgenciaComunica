@@ -36,6 +36,20 @@ export async function GET(
                 simboloPublicId: true,
                 createdAt: true,
                 updatedAt: true,
+                funcionario: {
+                    select: {
+                        id: true,
+                        nome: true,
+                        cargo: true,
+                    },
+                },
+                contratos: {
+                    select: {
+                        id: true,
+                        dataInicio: true,
+                        dataFim: true,
+                    },
+                },
             },
         })
 

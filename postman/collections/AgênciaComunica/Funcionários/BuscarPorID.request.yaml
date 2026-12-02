@@ -1,0 +1,22 @@
+$kind: http-request
+name: Buscar por ID
+url: '{{baseURL}}/api/funcionario/{{funcionarioId}}'
+method: GET
+headers:
+  Cookie: 'next-auth.session-token={{sessionToken}}'
+order: 2500
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Detalhe do funcionário retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Detalhe contém os relacionamentos configurados", () => {
+          const funcionario = pm.response.json();
+          pm.expect(funcionario.empresas).to.be.an("array");
+          pm.expect(funcionario.servicos).to.be.an("array");
+          pm.expect(funcionario.atividades).to.be.an("array");
+          pm.expect(funcionario.comentarios).to.be.an("array");
+          pm.expect(funcionario).not.to.have.property("senha");
+      });

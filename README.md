@@ -1,193 +1,328 @@
 <div align="center">
-  <img src="public/logo.png" alt="Agência Comunica Logo" width="150" height="auto">
-  <h1>Agência Comunica — Sistema de Gestão</h1>
-  <p>Plataforma web para gestão de agência de marketing digital</p>
+  <img src="public/logo.png" alt="Logo da Agência Comunica" width="150">
 
-  ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
-  ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
-  ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma-336791?logo=postgresql)
-  ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss)
+  # Agência Comunica
+
+  Plataforma web para gestão de agência de marketing digital
+
+  [![Next.js](https://img.shields.io/badge/Next.js-15.5-000000?logo=nextdotjs)](https://nextjs.org/)
+  [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=000000)](https://react.dev/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=ffffff)](https://www.typescriptlang.org/)
+  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=ffffff)](https://www.postgresql.org/)
+  [![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=ffffff)](https://www.prisma.io/)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=ffffff)](https://tailwindcss.com/)
+  [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 </div>
 
----
+## Sobre o projeto
 
-## Visão Geral
+A Agência Comunica centraliza a operação da agência e o relacionamento com
+empresas clientes em uma única aplicação. Funcionários podem gerir equipes,
+atividades, comentários, arquivos e projetos, enquanto as empresas acompanham
+contratos, serviços e enviam feedbacks.
 
-Sistema completo que conecta a equipe interna da agência com empresas clientes, centralizando gestão de contratos, atividades, projetos, feedbacks e arquivos em uma única plataforma.
+## Principais recursos
 
-## Funcionalidades
+- Área pública com apresentação da agência, equipe e formulário de contato.
+- Acesso separado para funcionários e empresas.
+- Dashboard administrativo com dados gerais da operação.
+- Gestão de funcionários, cargos, empresas, serviços, contratos e feedbacks.
+- Controle de atividades com prioridade, status, comentários e arquivos.
+- Upload de imagens integrado ao Cloudinary.
+- API REST documentada por requisições da coleção Postman.
+- Proteção de rotas e autenticação com NextAuth e JWT.
+- Banco de dados PostgreSQL modelado com Prisma.
 
-| Área | Funcionalidades |
-|------|----------------|
-| **Funcionários** | Gestão de equipe, atividades, comentários, upload de arquivos, dashboard com métricas |
-| **Empresas** | Visualização de contratos, envio de feedbacks, acompanhamento de projetos |
-| **Serviços** | Catálogo de serviços com preços e símbolos |
-| **Contratos** | Relacionamento empresa-serviço com termos e vigência |
+## Stack tecnológica
 
-## Stack
+| Categoria | Tecnologias |
+| --- | --- |
+| Interface | Next.js 15, React 19, TypeScript 5, Tailwind CSS 4 |
+| Dados | PostgreSQL 16, Prisma ORM 6 |
+| Autenticação | NextAuth.js 4, JWT e bcryptjs |
+| Mídia | Cloudinary |
+| Formulários e feedback | React Hook Form, Sonner e SweetAlert2 |
+| Recursos auxiliares | Nodemailer, React Google Charts e Lucide React |
+| Ambiente | Docker, Docker Compose e Node.js 20 |
 
-- **Framework**: Next.js 15 com Turbopack e App Router
-- **Linguagem**: TypeScript 5
-- **Banco de dados**: PostgreSQL + Prisma 6
-- **Autenticação**: NextAuth.js 4 + JWT + bcryptjs
-- **Estilização**: Tailwind CSS 4
-- **Upload de mídia**: Cloudinary
-- **Formulários**: React Hook Form
-- **Notificações**: Sonner + SweetAlert2
-- **Gráficos**: React Google Charts
-- **Email**: Nodemailer
+## Arquitetura
+
+```text
+src/
+├── actions/               # Server actions de autenticação
+├── app/
+│   ├── (admin-routes)/    # Área administrativa
+│   ├── (auth-routes)/     # Páginas de login
+│   ├── (empresa-routes)/  # Área do cliente
+│   ├── (index)/           # Páginas públicas
+│   ├── api/               # Endpoints da API
+│   ├── components/        # Componentes reutilizáveis
+│   ├── providers/         # Providers da aplicação
+│   ├── styles/            # Estilos globais
+│   └── types/             # Tipos TypeScript
+├── hooks/                 # Hooks personalizados
+├── lib/                   # Auth, Prisma, Cloudinary e utilidades
+└── middleware.ts          # Controle de acesso às rotas
+```
 
 ## Pré-requisitos
 
-- Node.js 18+
-- PostgreSQL
-- Conta no [Cloudinary](https://cloudinary.com)
+- Node.js 20+
+- npm
+- PostgreSQL 16 ou Docker Desktop
+- Conta no [Cloudinary](https://cloudinary.com/)
+- Conta de e-mail com senha de aplicativo, caso vá testar o formulário de contato
 
-## Instalação
+## Configuração local
+
+### 1. Clone o projeto
 
 ```bash
-# 1. Clone e instale dependências
-git clone <repository-url>
+git clone https://github.com/IgorSimim/AgenciaComunica.git
 cd AgenciaComunica
 npm install
+```
 
-# 2. Configure as variáveis de ambiente
+### 2. Configure o ambiente
+
+Copie o arquivo de exemplo:
+
+```bash
 cp .env.example .env
 ```
 
-Edite o `.env`:
+Exemplo para execução local na porta `4000`:
 
 ```env
-# Banco de dados
-DATABASE_URL=postgresql://user:password@localhost:5432/agenciacomunica_db
+# Banco local
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/agenciacomunica_db?schema=public
 
 # NextAuth
 NEXTAUTH_URL=http://localhost:4000
-NEXTAUTH_SECRET=sua_chave_secreta_32_caracteres
+NEXTAUTH_SECRET=gere_uma_chave_secreta_segura
 
-# JWT
-JWT_SECRET=sua_chave_jwt
+# JWT usado pelos logins da API
+JWT_SECRET=gere_outra_chave_secreta_segura
 
-# Email
+# E-mail do formulário de contato
 EMAIL=seu_email@gmail.com
 GMAIL_APP_PASSWORD=sua_senha_de_app
 
 # Cloudinary
 NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=seu_cloud_name
 NEXT_PUBLIC_CLOUDINARY_API_KEY=sua_api_key
-CLOUDINARY_API_SECRET=sua_api_secret
+CLOUDINARY_API_SECRET=seu_api_secret
 ```
 
-```bash
-# 3. Configure o banco de dados
-npm run prisma:generate
-npm run prisma:migrate
-npm run prisma:seed   # opcional — dados iniciais
+Para gerar valores seguros para os secrets:
 
-# 4. Inicie o servidor (porta 4000)
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### 3. Prepare o banco
+
+Como este projeto não mantém migrations versionadas no diretório `prisma/migrations`,
+use `db push` para sincronizar o schema no ambiente local:
+
+```bash
+npm run prisma:generate
+npm run prisma:push
+npm run prisma:seed
+```
+
+O seed cria registros de exemplo. Revise [prisma/seed.ts](prisma/seed.ts) antes
+de executá-lo em bancos compartilhados ou de produção.
+
+### 4. Inicie a aplicação
+
+```bash
 npm run dev
 ```
 
-## Docker
+A aplicação ficará disponível em <http://localhost:4000>.
+
+## Execução com Docker
+
+O Compose inclui PostgreSQL, pgAdmin e a aplicação Next.js.
 
 ```bash
-docker-compose up -d
+docker compose up -d --build
 ```
 
-## Scripts
+Crie o arquivo `.env` a partir de `.env.example` e configure as credenciais Docker.
+O arquivo deve conter os valores usados pelo Compose:
+
+```env
+NODE_ENV=production
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=agenciacomunica_db
+
+PGADMIN_EMAIL=admin@example.com
+PGADMIN_PASSWORD=senha_segura
+
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=gere_uma_chave_secreta_segura
+JWT_SECRET=gere_outra_chave_secreta_segura
+
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=seu_cloud_name
+NEXT_PUBLIC_CLOUDINARY_API_KEY=sua_api_key
+CLOUDINARY_API_SECRET=seu_api_secret
+
+EMAIL=seu_email@gmail.com
+GMAIL_APP_PASSWORD=sua_senha_de_app
+```
+
+Sincronize o banco e, opcionalmente, execute o seed:
+
+```bash
+docker compose exec app npx prisma db push
+docker compose exec app npm run prisma:seed
+```
+
+A aplicação estará em <http://localhost:3000> e o pgAdmin em
+<http://localhost:5050>.
+
+Para encerrar os serviços:
+
+```bash
+docker compose down
+```
+
+Para remover também os volumes persistentes do banco e pgAdmin:
+
+```bash
+docker compose down -v
+```
+
+## Scripts disponíveis
 
 | Comando | Descrição |
-|---------|-----------|
-| `npm run dev` | Servidor de desenvolvimento (porta 4000) |
-| `npm run build` | Build para produção |
-| `npm start` | Executa o build de produção |
-| `npm run lint` | ESLint |
-| `npm run prisma:generate` | Gera o cliente Prisma |
-| `npm run prisma:migrate` | Executa migrations (dev) |
-| `npm run prisma:migrate:prod` | Executa migrations (produção) |
-| `npm run prisma:push` | Sincroniza schema sem migration |
-| `npm run prisma:seed` | Popula dados iniciais |
-| `npm run prisma:studio` | Interface visual do banco |
-| `npm run prisma:migrate:reset` | Reseta o banco de dados |
-| `npm run prisma:migrate:status` | Status das migrations |
+| --- | --- |
+| `npm run dev` | Servidor local em `http://localhost:4000` |
+| `npm run build` | Gera o build de produção |
+| `npm start` | Inicia o build de produção |
+| `npm run lint` | Executa o ESLint |
+| `npm run prisma:generate` | Gera o Prisma Client |
+| `npm run prisma:push` | Sincroniza o schema sem migrations |
+| `npm run prisma:migrate` | Cria uma migration local chamada `init` |
+| `npm run prisma:migrate:prod` | Aplica migrations no ambiente de produção |
+| `npm run prisma:seed` | Insere os dados iniciais de exemplo |
+| `npm run prisma:studio` | Abre o Prisma Studio |
+| `npm run prisma:migrate:reset` | Apaga e recria o banco local |
+| `npm run prisma:migrate:status` | Exibe o status das migrations |
 
-## Estrutura de Pastas
+## Rotas principais
 
-```
-src/
-├── actions/               # Server actions (login de empresa e funcionário)
-├── app/
-│   ├── (admin-routes)/    # Área administrativa — funcionários
-│   ├── (auth-routes)/     # Páginas de login
-│   ├── (empresa-routes)/  # Área do cliente
-│   ├── (index)/           # Páginas públicas
-│   ├── api/               # API routes
-│   ├── components/        # Componentes reutilizáveis
-│   ├── providers/         # Context providers
-│   ├── styles/            # Estilos globais
-│   └── types/             # Tipos TypeScript
-├── hooks/                 # Custom hooks (ex: useImageUpload)
-├── lib/                   # Configurações (auth, prisma, cloudinary, alerts)
-└── middleware.ts          # Proteção de rotas por tipo de usuário
-```
+### Páginas públicas
 
-## Rotas
-
-### Públicas
 | Rota | Descrição |
-|------|-----------|
-| `/` | Homepage |
-| `/sobre-nos` | Sobre a agência |
-| `/funcionarios` | Equipe |
-| `/contate-nos` | Contato |
+| --- | --- |
+| `/` | Página inicial |
+| `/sobre-nos` | Informações sobre a agência |
+| `/funcionarios` | Apresentação da equipe |
+| `/contate-nos` | Formulário de contato |
 
 ### Autenticação
-| Rota | Descrição |
-|------|-----------|
-| `/loginfuncionario` | Login da equipe interna |
-| `/loginempresa` | Login das empresas clientes |
 
-### Área Administrativa (Funcionários)
 | Rota | Descrição |
-|------|-----------|
-| `/dashboard` | Dashboard com métricas |
+| --- | --- |
+| `/loginfuncionario` | Login da equipe interna |
+| `/loginempresa` | Login das empresas |
+
+### Área administrativa
+
+| Rota | Descrição |
+| --- | --- |
+| `/dashboard` | Métricas e dados gerais |
 | `/funcionario` | Gestão de funcionários |
 | `/empresa` | Gestão de empresas clientes |
 | `/servico` | Gestão de serviços |
 
-### Área do Cliente (Empresas)
+### Área do cliente
+
 | Rota | Descrição |
-|------|-----------|
+| --- | --- |
 | `/home-empresa` | Dashboard da empresa |
 
-## Modelo de Dados
+## Modelo de dados
 
-```
+```text
 Funcionario ──< Atividade ──< Arquivo
-                           ──< Comentario >── Funcionario
+                           ──< Comentario
            ──< Empresa ──< Contrato >── Servico
                        ──< Feedback
            ──< Servico
 
-Projeto (independente)
+Projeto
 ```
 
-**Cargos disponíveis**: `PROPRIETARIA` · `RH` · `DESIGNER` · `REDATORA` · `VIDEOMAKER` · `GESTORTRAFEGO`
+Principais enums e entidades:
 
-## Autenticação e Segurança
+- Cargos: `PROPRIETARIA`, `RH`, `DESIGNER`, `REDATORA`, `VIDEOMAKER` e
+  `GESTORTRAFEGO`.
+- Entidades: `Empresa`, `Funcionario`, `Servico`, `Contrato`, `Feedback`,
+  `Atividade`, `Arquivo`, `Comentario` e `Projeto`.
+- Senhas de funcionários e empresas são armazenadas com bcrypt.
 
-- Dois fluxos de autenticação independentes: funcionários e empresas
-- Tokens JWT verificados via middleware em todas as rotas protegidas
-- Senhas armazenadas com hash bcryptjs
-- Redirecionamento automático baseado no tipo de usuário
+## API e Postman
+
+A coleção do projeto está em
+[postman/collections/AgênciaComunica](postman/collections/AgênciaComunica),
+com o ambiente em
+[postman/environments/AgênciaComunica.environment.yaml](postman/environments/AgênciaComunica.environment.yaml).
+
+Exemplo de listagem avançada de serviços:
+
+```text
+GET /api/servico?nome=design&precoMin=100&precoMax=5000
+```
+
+O filtro `nome` aceita busca parcial sem diferenciar maiúsculas, minúsculas ou
+acentos. `precoMin` e `precoMax` devem ser números válidos e o preço mínimo não
+pode superar o máximo.
+
+Para os endpoints protegidos:
+
+1. Execute `BuscarCSRF`.
+2. Execute o login apropriado para obter os dados de autenticação.
+3. Utilize os identificadores retornados pelas requisições de listagem nos testes
+   de consulta, atualização e exclusão.
+
+O upload aceita arquivos JPEG, PNG ou WebP por meio de uma conta autorizada.
+Configure `uploadFilePath` no ambiente Postman. O endpoint de contato depende das
+variáveis de e-mail descritas acima.
+
+## Segurança
+
+- Fluxos de autenticação separados para funcionários e empresas.
+- Senhas armazenadas com hash bcrypt.
+- Secrets JWT carregados por variáveis de ambiente.
+- Middleware responsável por restringir áreas administrativas e privadas.
+- Dados sensíveis excluídos das respostas de usuários que retornam relacionamentos.
+- Evite versionar arquivos `.env`, secrets e credenciais.
+
+## Produção
+
+Antes de publicar, configure um domínio HTTPS, atualize `NEXTAUTH_URL` e revise
+o secret do NextAuth e o secret JWT. O build Docker expõe a aplicação na porta
+3000.
+
+Para builds executados fora do Docker:
+
+```bash
+npm run prisma:generate
+npm run build
+npm start
+```
 
 ## Licença
 
-MIT — veja o arquivo [LICENSE](LICENSE).
+Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
 
 ---
 
 <div align="center">
-  Desenvolvido com ❤️ pela equipe Agência Comunica<br>
-  <a href="mailto:igorleonsimim@gmail.com">igorleonsimim@gmail.com</a> · (31) 98768-5091 · Pelotas, RS
+  Desenvolvido pela equipe Agência Comunica
 </div>

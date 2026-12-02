@@ -1,0 +1,28 @@
+$kind: http-request
+name: Enviar imagem
+url: '{{baseURL}}/api/upload'
+method: POST
+headers:
+  Cookie: 'next-auth.session-token={{sessionToken}}'
+order: 1000
+body:
+  type: form-data
+  content:
+    - key: type
+      value: servicos
+    - key: file
+      type: file
+      src: '{{uploadFilePath}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Upload de imagem retorna HTTP 201", () => {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Resposta contém URL e identificador da imagem", () => {
+          const json = pm.response.json();
+          pm.expect(json.success).to.eql(true);
+          pm.expect(json).to.have.property("url");
+          pm.expect(json).to.have.property("publicId");
+      });

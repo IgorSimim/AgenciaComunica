@@ -25,6 +25,10 @@ scripts:
   - type: afterResponse
     language: text/javascript
     code: |-
+      pm.test("Login de funcionário não retorna erro CSRF", () => {
+          pm.expect(pm.response.text()).not.to.include("csrf=true");
+          pm.expect(pm.response.code).to.be.oneOf([200, 302]);
+      });
       const jar = pm.cookies.jar();
       const host = pm.request.url.getHost();
 

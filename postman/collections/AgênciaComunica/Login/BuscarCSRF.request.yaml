@@ -18,6 +18,12 @@ scripts:
     code: |-
       // Salva o csrfToken do body (usado no form)
       const json = pm.response.json();
+      pm.test("Endpoint CSRF retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resposta contém token CSRF", () => {
+          pm.expect(json).to.have.property("csrfToken");
+      });
       if (json && json.csrfToken) {
           pm.collectionVariables.set("csrfToken", json.csrfToken);
           console.log("CSRF Token salvo:", json.csrfToken);

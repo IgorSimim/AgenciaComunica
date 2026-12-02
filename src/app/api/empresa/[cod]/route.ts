@@ -39,6 +39,39 @@ export async function GET(
                 ativa: true,
                 createdAt: true,
                 updatedAt: true,
+                funcionario: {
+                    select: {
+                        id: true,
+                        nome: true,
+                        cargo: true,
+                    },
+                },
+                feedbacks: {
+                    select: {
+                        id: true,
+                        titulo: true,
+                        avaliacao: true,
+                        comentario: true,
+                        data: true,
+                    },
+                },
+                contratos: {
+                    select: {
+                        id: true,
+                        termos: true,
+                        dataInicio: true,
+                        dataFim: true,
+                        valorTotal: true,
+                        servico: {
+                            select: {
+                                cod: true,
+                                nome: true,
+                                descricao: true,
+                                preco: true,
+                            },
+                        },
+                    },
+                },
             },
         })
 

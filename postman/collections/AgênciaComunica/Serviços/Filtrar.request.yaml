@@ -1,0 +1,23 @@
+$kind: http-request
+name: Filtrar
+url: '{{baseURL}}/api/servico?nome={{servicoFiltroNome}}&precoMin={{servicoPrecoMin}}&precoMax={{servicoPrecoMax}}'
+method: GET
+order: 3500
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Filtro de serviços retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      const servicos = pm.response.json().servicos;
+      const normalizar = (texto) => texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR");
+      pm.test("Resultados respeitam todos os filtros informados", () => {
+          pm.expect(servicos).to.be.an("array");
+          pm.expect(servicos.length).to.be.greaterThan(0);
+          servicos.forEach((servico) => {
+              pm.expect(normalizar(servico.nome)).to.include(normalizar(pm.collectionVariables.get("servicoFiltroNome")));
+              pm.expect(servico.preco).to.be.at.least(Number(pm.collectionVariables.get("servicoPrecoMin")));
+              pm.expect(servico.preco).to.be.at.most(Number(pm.collectionVariables.get("servicoPrecoMax")));
+          });
+      });

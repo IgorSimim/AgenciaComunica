@@ -41,6 +41,46 @@ export async function GET(
                 cargo: true,
                 createdAt: true,
                 updatedAt: true,
+                empresas: {
+                    where: { deletedAt: null },
+                    select: {
+                        cod: true,
+                        nome: true,
+                        setor: true,
+                        ativa: true,
+                    },
+                },
+                servicos: {
+                    select: {
+                        cod: true,
+                        nome: true,
+                        descricao: true,
+                        preco: true,
+                    },
+                },
+                atividades: {
+                    select: {
+                        id: true,
+                        tarefa: true,
+                        area: true,
+                        prioridade: true,
+                        status: true,
+                        ultimaModificacao: true,
+                    },
+                },
+                comentarios: {
+                    select: {
+                        id: true,
+                        descricao: true,
+                        data: true,
+                        atividade: {
+                            select: {
+                                id: true,
+                                tarefa: true,
+                            },
+                        },
+                    },
+                },
             },
         })
 

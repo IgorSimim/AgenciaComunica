@@ -5,7 +5,7 @@ method: POST
 headers:
   Cookie: 'next-auth.session-token={{sessionToken}}'
   Content-Type: application/json
-order: 4000
+order: 2000
 scripts:
   - type: beforeRequest
     language: text/javascript
@@ -38,6 +38,17 @@ scripts:
       pm.collectionVariables.set("func_cargo", cargo);
 
       console.log(`Funcionário gerado: ${pm.collectionVariables.get("func_nome")} | ${cargo} | ${telefone}`);
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Funcionário criado com HTTP 201", () => {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Resposta inclui o funcionário criado", () => {
+          const funcionario = pm.response.json().funcionario;
+          pm.expect(funcionario).to.have.property("id");
+          pm.collectionVariables.set("funcionarioId", funcionario.id);
+      });
 body:
   type: json
   content: |-

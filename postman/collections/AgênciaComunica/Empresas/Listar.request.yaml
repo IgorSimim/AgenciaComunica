@@ -10,6 +10,12 @@ scripts:
     code: |-
       // Salva o cod da primeira empresa retornada para uso nas rotas de detalhe/atualizar/excluir
       const json = pm.response.json();
+      pm.test("Lista de empresas retorna HTTP 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resposta contém uma lista de empresas", () => {
+          pm.expect(json).to.be.an("array");
+      });
       if (Array.isArray(json) && json.length > 0) {
           pm.collectionVariables.set("empresaCod", json[0].cod);
           console.log("empresaCod salvo:", json[0].cod);
