@@ -131,8 +131,24 @@ npm run prisma:push
 npm run prisma:seed
 ```
 
-O seed cria registros de exemplo. Revise [prisma/seed.ts](prisma/seed.ts) antes
-de executá-lo em bancos compartilhados ou de produção.
+O seed cria uma equipe com diferentes cargos, três empresas, serviços, contratos,
+feedbacks, atividades com comentários e arquivos, e projetos. Ele pode ser
+executado novamente para atualizar os registros demonstrativos sem duplicar
+contratos, feedbacks, atividades, comentários ou arquivos. Revise
+[prisma/seed.ts](prisma/seed.ts) antes de executá-lo em bancos compartilhados ou
+de produção.
+
+Contas para demonstração após executar o seed (mesma senha para as contas
+criadas por ele):
+
+| Perfil | E-mail |
+| --- | --- |
+| Funcionário — proprietária | `proprietaria@empresaA.com` |
+| Funcionário — designer | `designer@example.com` |
+| Empresa — Café Aurora | `empresaA@example.com` |
+
+**Senha demonstrativa:** `-Senha123`. Use essas credenciais apenas em ambiente
+local/de demonstração.
 
 ### 4. Inicie a aplicação
 
