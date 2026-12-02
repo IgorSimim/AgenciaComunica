@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: "{{baseURL}}/api/servico"
+url: "{{baseURL}}/api/servico/{{servicoId}}"
 method: GET
 headers:
   Cookie: next-auth.session-token={{sessionToken}}
