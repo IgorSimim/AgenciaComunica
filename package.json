@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "prisma generate",
     "dev": "cross-env PORT=4000 next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
@@ -26,9 +27,8 @@
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "axios": "^1.13.2",
-    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.2",
-    "cloudinary": "^2.8.0",
+    "cloudinary": "^2.11.0",
     "js-cookie": "^3.0.5",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.545.0",
@@ -41,7 +41,6 @@
     "react-google-charts": "^5.2.1",
     "react-hook-form": "^7.64.0",
     "react-icons": "^5.5.0",
-    "react-responsive-modal": "^7.1.0",
     "sonner": "^2.0.7",
     "sweetalert2": "^11.24.0"
   },
@@ -61,5 +60,13 @@
     "tailwindcss": "^4.1.18",
     "tsx": "^4.20.6",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.1": true,
+    "@prisma/engines@6.19.1": true,
+    "esbuild@0.27.1": true,
+    "prisma@6.19.1": true,
+    "sharp@0.34.5": true,
+    "unrs-resolver@1.11.1": true
   }
 }

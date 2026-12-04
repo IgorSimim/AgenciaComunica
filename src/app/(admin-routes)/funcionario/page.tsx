@@ -1,5 +1,4 @@
 'use client'
-import 'react-responsive-modal/styles.css'
 import { useEffect, useState } from "react"
 import { HiOutlineXCircle, HiOutlineEye, HiOutlinePencilAlt } from "react-icons/hi"
 import { alerts } from "@/lib/alerts"
