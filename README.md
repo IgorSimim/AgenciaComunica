@@ -339,6 +339,27 @@ no Upstash e não use prefixo `NEXT_PUBLIC_` em valores secretos. Sem Upstash
 configurado, os endpoints protegidos pelo rate limit retornam `503` em produção.
 Use um domínio HTTPS e secrets fortes e distintos para NextAuth e JWT.
 
+O comando `npm run prisma:seed` contém dados demonstrativos e **não deve ser
+executado em produção**. Para um banco de produção vazio, configure
+temporariamente na Vercel as variáveis `SEED_ADMIN_CONFIRM` (valor
+`CREATE_PRODUCTION_ADMIN`), `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`,
+`SEED_ADMIN_PHONE` (8 a 15 dígitos), `SEED_ADMIN_BIRTH_DATE` (`AAAA-MM-DD`) e
+`SEED_ADMIN_PASSWORD` (mínimo de 16 caracteres). Opcionalmente, configure
+`SEED_ADMIN_BIO`.
+
+Com o projeto vinculado à Vercel CLI, sincronize o schema somente se as tabelas
+ainda não existirem e execute o seed administrativo uma única vez:
+
+```bash
+npx vercel env run -e production -- npm run prisma:push
+npx vercel env run -e production -- npm run prisma:seed:admin
+```
+
+O seed cria somente um funcionário com cargo `PROPRIETARIA`, não altera a senha
+de uma conta existente e pode ser executado novamente sem sobrescrever dados.
+Depois, remova as variáveis `SEED_ADMIN_*` da Vercel. Não configure o seed para
+rodar automaticamente a cada deploy.
+
 Para builds executados fora do Docker:
 
 ```bash
