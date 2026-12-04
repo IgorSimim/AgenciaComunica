@@ -104,55 +104,47 @@ const Home: React.FC = () => {
 
       <h3 className="text-2xl font-bold text-gray-700 mt-6 mb-4 text-center">Distribuição das empresas por área de atuação</h3>
       <div className="shadow-lg p-4 rounded-lg border border-gray-200 bg-white">
-        {dadosEmpresas.length > 1 ? (
-          <Chart
-            chartType="ColumnChart"
-            width="100%"
-            height="400px"
-            data={dadosEmpresas}
-            options={{
-              title: 'Distribuição das empresas por setor',
-              chartArea: { width: '80%', height: '70%' },
-              hAxis: {
-                title: 'Setor',
-                textStyle: { fontSize: 14 }
-              },
-              vAxis: {
-                title: 'Número de empresas',
-                textStyle: { fontSize: 14 },
-                format: '0',
-                minValue: 0,
-                maxValue: maxEmpresas
-              },
-              legend: { position: 'none' },
-              colors: coresEmpresas,
-            }}
-          />
-        ) : (
-          <p className="p-8 text-center text-gray-500">Nenhuma empresa cadastrada para exibir.</p>
-        )}
+        <Chart
+          chartType="ColumnChart"
+          width="100%"
+          height="400px"
+          data={dadosEmpresas}
+          options={{
+            title: 'Distribuição das empresas por setor',
+            chartArea: { width: '80%', height: '70%' },
+            hAxis: {
+              title: 'Setor',
+              textStyle: { fontSize: 14 }
+            },
+            vAxis: {
+              title: 'Número de empresas',
+              textStyle: { fontSize: 14 },
+              format: '0',
+              minValue: 0,
+              maxValue: maxEmpresas
+            },
+            legend: { position: 'none' },
+            colors: coresEmpresas,
+          }}
+        />
       </div>
 
       <h3 className="text-2xl font-bold text-gray-700 mt-6 mb-4 text-center">Distribuição dos funcionários por área de atuação</h3>
       <div className="shadow-lg p-4 rounded-lg border border-gray-200 bg-white">
-        {dadosFuncionarios.length > 1 ? (
-          <Chart
-            chartType="PieChart"
-            width="100%"
-            height="400px"
-            data={dadosFuncionarios}
-            options={{
-              title: 'Distribuição dos funcionários por cargo',
-              chartArea: { width: '90%', height: '70%' },
-              pieHole: 0.4,
-              is3D: false,
-              legend: { position: 'bottom' },
-              colors: coresFuncionarios,
-            }}
-          />
-        ) : (
-          <p className="p-8 text-center text-gray-500">Nenhum funcionário cadastrado para exibir.</p>
-        )}
+        <Chart
+          chartType="PieChart"
+          width="100%"
+          height="400px"
+          data={dadosFuncionarios}
+          options={{
+            title: 'Distribuição dos funcionários por cargo',
+            chartArea: { width: '90%', height: '70%' },
+            pieHole: 0.4,
+            is3D: false,
+            legend: { position: 'bottom' },
+            colors: coresFuncionarios,
+          }}
+        />
       </div>
     </div>
   );

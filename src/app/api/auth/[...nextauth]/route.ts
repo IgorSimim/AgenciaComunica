@@ -7,11 +7,15 @@ const handler = NextAuth(authOptions)
 
 export { handler as GET }
 
-export async function POST(request: NextRequest) {
+type AuthRouteContext = {
+  params: Promise<{ nextauth: string[] }>
+}
+
+export async function POST(request: NextRequest, context: AuthRouteContext) {
   if (request.nextUrl.pathname.endsWith("/callback/credentials")) {
     const rateLimitResponse = await checkRateLimit(request.headers, rateLimitPolicies.login)
     if (rateLimitResponse) return rateLimitResponse
   }
 
-  return handler(request)
+  return handler(request, context)
 }
