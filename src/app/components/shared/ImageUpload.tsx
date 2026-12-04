@@ -119,6 +119,7 @@ const ImageUpload = forwardRef<ImageUploadRef, ImageUploadProps>(({
               alt="Preview"
               width={200}
               height={200}
+              unoptimized
               className="rounded-xl object-cover border-2 border-gray-200 shadow-md"
             />
             <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-200 rounded-xl flex items-center justify-center">
