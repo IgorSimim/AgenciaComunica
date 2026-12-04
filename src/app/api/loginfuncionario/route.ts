@@ -3,11 +3,15 @@ import prisma from '@/lib/prisma'
 import bcryptjs from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { apiController } from '@/lib/api/api-controller'
+import { checkRateLimit, rateLimitPolicies } from '@/lib/rate-limit'
 
 // POST /api/loginfuncionario (Funcionário)
 export async function POST(
     _request: NextRequest
 ) {
+    const rateLimitResponse = await checkRateLimit(_request.headers, rateLimitPolicies.login)
+    if (rateLimitResponse) return rateLimitResponse
+
     try {
         const body = await _request.json()
         const { email, senha } = body

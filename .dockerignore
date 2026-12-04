@@ -16,3 +16,4 @@ yarn-error.log
 
 # Configurações locais e secrets
 .env
+.env.production

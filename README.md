@@ -109,9 +109,13 @@ EMAIL=seu_email@gmail.com
 GMAIL_APP_PASSWORD=sua_senha_de_app
 
 # Cloudinary
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=seu_cloud_name
-NEXT_PUBLIC_CLOUDINARY_API_KEY=sua_api_key
+CLOUDINARY_CLOUD_NAME=seu_cloud_name
+CLOUDINARY_API_KEY=sua_api_key
 CLOUDINARY_API_SECRET=seu_api_secret
+
+# Rate limit distribuido (Upstash Redis; necessario em producao)
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
 ```
 
 Para gerar valores seguros para os secrets:
@@ -182,9 +186,12 @@ NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=gere_uma_chave_secreta_segura
 JWT_SECRET=gere_outra_chave_secreta_segura
 
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=seu_cloud_name
-NEXT_PUBLIC_CLOUDINARY_API_KEY=sua_api_key
+CLOUDINARY_CLOUD_NAME=seu_cloud_name
+CLOUDINARY_API_KEY=sua_api_key
 CLOUDINARY_API_SECRET=seu_api_secret
+
+UPSTASH_REDIS_REST_URL=https://seu-banco.upstash.io
+UPSTASH_REDIS_REST_TOKEN=seu_token_rest
 
 EMAIL=seu_email@gmail.com
 GMAIL_APP_PASSWORD=sua_senha_de_app
@@ -314,16 +321,23 @@ variáveis de e-mail descritas acima.
 
 - Fluxos de autenticação separados para funcionários e empresas.
 - Senhas armazenadas com hash bcrypt.
-- Secrets JWT carregados por variáveis de ambiente.
+- Secrets JWT, NextAuth, Cloudinary e e-mail mantidos apenas em variáveis privadas do servidor.
 - Middleware responsável por restringir áreas administrativas e privadas.
 - Dados sensíveis excluídos das respostas de usuários que retornam relacionamentos.
 - Evite versionar arquivos `.env`, secrets e credenciais.
+- Rate limit compartilhado via Upstash Redis: 5 tentativas de login por IP a cada
+  15 minutos e 5 envios de contato por IP a cada hora. Em desenvolvimento sem
+  Upstash, o limite usa memória local e não serve como proteção de produção.
 
 ## Produção
 
-Antes de publicar, configure um domínio HTTPS, atualize `NEXTAUTH_URL` e revise
-o secret do NextAuth e o secret JWT. O build Docker expõe a aplicação na porta
-3000.
+Na Vercel, configure as variáveis de ambiente privadas para cada ambiente
+(Production, Preview e Development), incluindo `DATABASE_URL`, `NEXTAUTH_URL`,
+`NEXTAUTH_SECRET`, `JWT_SECRET`, as credenciais do Cloudinary e do e-mail, e
+`UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`. Crie as credenciais do Redis
+no Upstash e não use prefixo `NEXT_PUBLIC_` em valores secretos. Sem Upstash
+configurado, os endpoints protegidos pelo rate limit retornam `503` em produção.
+Use um domínio HTTPS e secrets fortes e distintos para NextAuth e JWT.
 
 Para builds executados fora do Docker:
 

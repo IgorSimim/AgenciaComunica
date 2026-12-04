@@ -75,6 +75,8 @@ export const authOptions: NextAuthOptions = {
               },
             }
           }
+
+          return null
           
         } catch (error) {
           throw new Error(error instanceof Error ? error.message : "Erro ao fazer login")

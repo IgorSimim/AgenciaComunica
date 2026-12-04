@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
+import { checkRateLimit, rateLimitPolicies } from '@/lib/rate-limit'
 
 function escapeHtml(value: string) {
   const escapedCharacters: Record<string, string> = {
@@ -13,6 +14,9 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(req: NextRequest) {
+  const rateLimitResponse = await checkRateLimit(req.headers, rateLimitPolicies.contact)
+  if (rateLimitResponse) return rateLimitResponse
+
   try {
     const body = await req.json()
     const { nome, email, mensagem } = body
